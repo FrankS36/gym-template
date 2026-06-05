@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Intro — Pitch Climbing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Syne:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#F0EBE3;--surface:#FAF7F2;--text:#2A241C;--muted:#6B6358;--line:#D9D0C4;--accent:#C1440E;--display:"Syne",system-ui,sans-serif;--ui:"DM Sans",system-ui,sans-serif;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:var(--ui);background:var(--bg);color:var(--text);line-height:1.55;}
+;background:var(--surface);border-bottom:1px solid var(--line);}
+  .page{max-width:440px;margin:0 auto;padding:40px 28px 64px;}
+  .label{font-weight:600;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);}
+  h1{font-family:var(--display);font-size:clamp(2rem,8vw,2.8rem);font-weight:700;margin:14px 0 16px;line-height:1.05;text-wrap:balance;}
+  .sub{color:var(--muted);margin-bottom:24px;text-wrap:pretty;}
+  .field{margin-bottom:12px;}
+  .field label{display:block;font-size:.72rem;font-weight:600;color:var(--muted);margin-bottom:6px;}
+  .field input{width:100%;padding:12px 14px;border:1px solid var(--line);font-family:var(--ui);background:#fff;}
+  .field input:focus{outline:2px solid var(--accent);}
+  .btn{display:flex;justify-content:center;width:100%;font-family:var(--display);font-weight:600;padding:15px;background:var(--accent);color:#fff;border:none;cursor:pointer;margin-top:8px;}
+  .trust{font-size:.75rem;color:var(--muted);text-align:center;margin-top:12px;}
+  .next{font-size:.78rem;color:var(--muted);margin-top:24px;}
+  .quote{margin-top:32px;padding-top:24px;border-top:1px solid var(--line);}
+  .quote p{font-size:.9rem;color:var(--muted);text-wrap:pretty;}
+  .quote cite{font-size:.72rem;font-weight:600;margin-top:8px;display:block;font-style:normal;}
+  .top{display:flex;align-items:center;justify-content:center;gap:14px;padding:18px 28px;border-bottom:1px solid var(--line);}
+  .top-logo{display:inline-flex;align-items:center;line-height:0;text-decoration:none;flex-shrink:0;}
+  .top-logo .logo-mark{height:22px;width:auto;display:block;overflow:visible;}
+  .top-sep{color:var(--line);font-weight:300;user-select:none;}
+  .top-city{font-size:.78rem;font-weight:500;color:var(--muted);letter-spacing:.04em;}
+
+</style>
+</head>
+<body>
+<div class="top">
+  <a href="index.html" class="top-logo" aria-label="Pitch"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 155 40" fill="none" class="logo-mark" aria-hidden="true">
+  <path d="M4 34 L20 6 L36 34 Z" fill="none" stroke="#C1440E" stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="20" cy="22" r="3" fill="#C1440E"/>
+  <text x="44" y="30" font-family="Verdana, Syne, sans-serif" font-size="28" font-weight="700" fill="#2A241C" letter-spacing="0.06em">PITCH</text>
+</svg></a>
+  <span class="top-sep" aria-hidden="true">·</span>
+  <span class="top-city">[City]</span>
+</div>
+<main class="page">
+  <span class="label">Free intro session</span>
+  <h1>Never climbed? Start here.</h1>
+  <p class="sub">45 minutes. Shoes and chalk included. Staff walks you through your first routes. No experience needed.</p>
+  <form action="#" method="post">
+    <div class="field"><label for="name">Your name</label><input type="text" id="name" name="name" placeholder="Your first name" autocomplete="name" required></div>
+    <div class="field"><label for="email">Email</label><input type="email" id="email" name="email" placeholder="you@email.com" autocomplete="email" required></div>
+    <div class="field"><label for="phone">Phone</label><input type="tel" id="phone" name="phone" placeholder="So we can schedule your intro" autocomplete="tel" required></div>
+    <button type="submit" class="btn">Book my free intro</button>
+    <p class="trust">No credit card required · Gear included</p>
+  </form>
+  <p class="next">What happens next: we'll text you to pick a time within 24 hours.</p>
+  <blockquote class="quote"><p>I was terrified of looking stupid. The intro took 30 minutes and I sent my first V1 that same day.</p><cite>Nina K. · [Suburb]</cite></blockquote>
+</main>
+</body>
+</html>

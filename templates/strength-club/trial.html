@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Day Pass — Iron &amp; Stone</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#1A1A1A;--surface:#242424;--text:#E8E4DC;--muted:#8A8680;--line:#333;--gold:#D4A853;--display:"Archivo Black",Impact,sans-serif;--ui:"Source Sans 3",system-ui,sans-serif;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:var(--ui);background:var(--bg);color:var(--text);line-height:1.5;}
+  .page{max-width:480px;margin:0 auto;padding:48px 28px 64px;}
+  .label{font-weight:600;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);}
+  h1{font-family:var(--display);font-size:clamp(2.4rem,9vw,3.6rem);text-transform:uppercase;line-height:.92;margin:14px 0 18px;text-wrap:balance;}
+  .sub{color:var(--muted);margin-bottom:24px;text-wrap:pretty;}
+  .rating{font-size:.8rem;color:var(--muted);margin-bottom:28px;}
+  .field{margin-bottom:12px;}
+  .field label{display:block;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;}
+  .field input{width:100%;padding:14px;background:var(--surface);border:1px solid var(--line);color:var(--text);font-family:var(--ui);}
+  .field input:focus{outline:2px solid var(--gold);}
+  .btn{display:flex;justify-content:center;width:100%;font-family:var(--display);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;padding:16px;background:var(--gold);color:var(--bg);border:none;cursor:pointer;margin-top:8px;}
+  .trust{font-size:.72rem;color:var(--muted);text-align:center;margin-top:12px;}
+  .next{font-size:.78rem;color:var(--muted);margin-top:24px;}
+  .quote{margin-top:32px;padding:20px;background:var(--surface);border-left:3px solid var(--gold);}
+  .quote p{font-size:.9rem;color:var(--muted);margin-bottom:8px;text-wrap:pretty;}
+  .quote cite{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;font-style:normal;}
+  .top{display:flex;align-items:center;justify-content:center;gap:14px;padding:18px 28px;border-bottom:1px solid var(--line);}
+  .top-logo{display:inline-flex;align-items:center;line-height:0;text-decoration:none;flex-shrink:0;}
+  .top-logo .logo-mark{height:22px;width:auto;display:block;overflow:visible;}
+  .top-sep{color:var(--line);font-weight:300;user-select:none;}
+  .top-city{font-size:.78rem;font-weight:500;color:var(--muted);letter-spacing:.04em;}
+
+</style>
+</head>
+<body>
+<div class="top">
+  <a href="index.html" class="top-logo" aria-label="Iron & Stone"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 155 44" fill="none" class="logo-mark" aria-hidden="true">
+  <text x="0" y="18" font-family="Impact, Arial Black, sans-serif" font-size="16" font-weight="900" fill="#E8E4DC" letter-spacing="0.14em">IRON &amp;</text>
+  <text x="0" y="38" font-family="Impact, Arial Black, sans-serif" font-size="16" font-weight="900" fill="#D4A853" letter-spacing="0.14em">STONE</text>
+</svg></a>
+  <span class="top-sep" aria-hidden="true">·</span>
+  <span class="top-city">[City]</span>
+</div>
+<main class="page">
+  <span class="label">Free first visit</span>
+  <h1>First day pass free. No contract.</h1>
+  <p class="sub">12 racks. 4 platforms. 24/7 access. Come train — we'll leave you alone unless you want a tour.</p>
+  <p class="rating">Rated <strong>4.8 on Google</strong> · [85+] reviews</p>
+  <form action="#" method="post">
+    <div class="field"><label for="name">Your name</label><input type="text" id="name" name="name" placeholder="Your first name" autocomplete="name" required></div>
+    <div class="field"><label for="email">Email</label><input type="email" id="email" name="email" placeholder="you@email.com" autocomplete="email" required></div>
+    <div class="field"><label for="phone">Phone</label><input type="tel" id="phone" name="phone" placeholder="For your access code" autocomplete="tel" required></div>
+    <button type="submit" class="btn">Claim my free day pass</button>
+    <p class="trust">No credit card required · Cancel anytime</p>
+  </form>
+  <p class="next">What happens next: we'll text you a code for your first visit within 24 hours.</p>
+  <blockquote class="quote"><p>"Added 40 lbs to my total in six months. The coaches fixed my squat depth and didn't charge me extra."</p><cite>Andre P. · [Suburb]</cite></blockquote>
+</main>
+</body>
+</html>

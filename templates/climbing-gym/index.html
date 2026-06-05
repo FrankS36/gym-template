@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pitch — Climbing Gym [City]</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Syne:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#F0EBE3;--surface:#FAF7F2;--text:#2A241C;--muted:#6B6358;--line:#D9D0C4;--accent:#C1440E;--maxw:1180px;--display:"Syne",system-ui,sans-serif;--ui:"DM Sans",system-ui,sans-serif;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:var(--ui);background:var(--bg);color:var(--text);line-height:1.55;font-size:16px;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+  body.menu-open{overflow:hidden;}
+  a{color:inherit;text-decoration:none;}
+  img{display:block;}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px;}
+  .label{font-weight:600;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);}
+  .trust{font-size:.78rem;color:var(--muted);margin-top:12px;}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:600;font-size:.82rem;padding:15px 28px;min-height:48px;background:var(--accent);color:#fff;border:none;cursor:pointer;}
+  .btn:hover{background:#a33a0c;}
+
+  .dh{font-family:var(--display);font-weight:700;line-height:1.05;text-wrap:balance;}
+
+  header{background:var(--surface);border-bottom:1px solid var(--line);}
+  
+  .logo{display:inline-flex;align-items:center;flex-shrink:0;line-height:0;text-decoration:none;overflow:visible;}
+  .logo-mark{height:34px;width:auto;display:block;overflow:visible;}
+  footer .logo-mark{height:28px;}
+
+  header .bar{min-height:60px;}
+  header .bar{display:flex;align-items:center;justify-content:space-between;padding:18px 28px;}
+  nav{display:flex;align-items:center;gap:26px;}
+  nav a{font-weight:500;font-size:.84rem;color:var(--muted);}
+  .burger{display:none;background:none;border:none;font-size:1.3rem;cursor:pointer;min-width:44px;min-height:44px;}
+  .mob-overlay{position:fixed;inset:0;background:rgba(42,36,28,.35);z-index:150;opacity:0;pointer-events:none;transition:opacity .2s;}
+  .mob-overlay.open{opacity:1;pointer-events:auto;}
+  .mob-nav{position:fixed;top:0;right:0;width:min(280px,85vw);height:100dvh;background:var(--surface);z-index:200;padding:72px 28px;transform:translateX(100%);transition:transform .2s;display:flex;flex-direction:column;gap:16px;}
+  .mob-nav.open{transform:translateX(0);}
+  .mob-nav a{font-family:var(--display);font-weight:600;padding:10px 0;border-bottom:1px solid var(--line);}
+  .mob-close{position:absolute;top:16px;right:16px;background:none;border:none;font-size:1.3rem;cursor:pointer;min-width:44px;min-height:44px;}
+  @media(max-width:860px){nav{display:none;}.burger{display:flex;align-items:center;justify-content:center;}}
+
+  .hero{min-height:85dvh;display:grid;grid-template-columns:1fr 1fr;}
+  .hero-copy{padding:clamp(100px,14vw,160px) 28px clamp(60px,8vw,100px);display:flex;flex-direction:column;justify-content:flex-end;background:var(--surface);}
+  .hero .dh{font-size:clamp(2.8rem,8vw,5rem);}
+  .hero .sub{color:var(--muted);margin:20px 0 28px;max-width:36ch;text-wrap:pretty;}
+  .hero .ph{position:relative;overflow:hidden;}
+  .hero .ph img{width:100%;height:100%;object-fit:cover;filter:contrast(1.05) saturate(1.1);}
+  @media(max-width:800px){.hero{grid-template-columns:1fr;}.hero .ph{height:50dvh;order:-1;}.hero-copy{padding-top:48px;}}
+
+  section{padding:clamp(64px,9vw,100px) 0;}
+
+  .first-visit{background:var(--accent);color:#fff;padding:clamp(48px,7vw,80px) 0;}
+  .first-visit .dh{color:#fff;font-size:clamp(2rem,5vw,3.2rem);}
+  .first-visit p{color:rgba(255,255,255,.85);max-width:44ch;margin-top:16px;text-wrap:pretty;}
+  .risk{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:36px;}
+  .risk-item{padding:20px;border:1px solid rgba(255,255,255,.25);}
+  .risk-item h3{font-family:var(--display);font-size:1rem;margin-bottom:6px;}
+  .risk-item p{font-size:.85rem;color:rgba(255,255,255,.8);text-wrap:pretty;}
+  @media(max-width:700px){.risk{grid-template-columns:1fr;}}
+
+  .types{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:36px;}
+  .type{background:var(--surface);border:1px solid var(--line);padding:32px;}
+  .type h3{font-family:var(--display);font-size:1.4rem;margin:10px 0 12px;}
+  .type p{font-size:.9rem;color:var(--muted);text-wrap:pretty;}
+  .type .meta{font-size:.78rem;color:var(--accent);margin-top:14px;font-weight:600;}
+  @media(max-width:700px){.types{grid-template-columns:1fr;}}
+
+  .story{display:grid;grid-template-columns:1fr 1.2fr;gap:40px;align-items:center;}
+  .story p{color:var(--muted);margin-top:14px;text-wrap:pretty;}
+  .story .ph img{width:100%;aspect-ratio:3/4;object-fit:cover;}
+  @media(max-width:760px){.story{grid-template-columns:1fr;}}
+
+  .prices{display:flex;gap:16px;flex-wrap:wrap;margin-top:32px;}
+  .price{flex:1;min-width:160px;background:var(--surface);border:1px solid var(--line);padding:24px;text-align:center;}
+  .price .amt{font-family:var(--display);font-size:2rem;color:var(--accent);font-variant-numeric:tabular-nums;}
+  .price .d{font-size:.75rem;color:var(--muted);margin-top:6px;}
+
+  .proof-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:32px;}
+  .quote p{font-size:.92rem;color:var(--muted);text-wrap:pretty;}
+  .quote cite{font-size:.72rem;font-weight:600;margin-top:10px;display:block;font-style:normal;}
+  @media(max-width:600px){.proof-grid{grid-template-columns:1fr;}}
+
+  .book-grid{display:grid;grid-template-columns:1fr 1fr;gap:36px;background:var(--surface);border:1px solid var(--line);padding:36px;}
+  .field{margin-bottom:12px;}
+  .field label{display:block;font-size:.72rem;font-weight:600;color:var(--muted);margin-bottom:6px;}
+  .field input{width:100%;padding:12px 14px;border:1px solid var(--line);font-family:var(--ui);background:#fff;}
+  .field input:focus{outline:2px solid var(--accent);}
+  .form .btn{width:100%;margin-top:6px;}
+  .form .trust{text-align:center;}
+  @media(max-width:760px){.book-grid{grid-template-columns:1fr;}}
+
+  footer{padding:48px 0 28px;border-top:1px solid var(--line);}
+  .fgrid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:24px;margin-bottom:24px;}
+  footer h5{font-size:.68rem;text-transform:uppercase;color:var(--muted);margin-bottom:8px;}
+  footer p,footer a{font-size:.85rem;color:var(--muted);}
+  footer a{display:block;padding:3px 0;}
+  .fbar{border-top:1px solid var(--line);padding-top:16px;font-size:.74rem;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;}
+  @media(max-width:760px){.fgrid{grid-template-columns:1fr 1fr;}}
+
+  body.js .reveal{opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s;}
+  body.js .reveal.in{opacity:1;transform:none;}
+  @media(prefers-reduced-motion:reduce){body.js .reveal{opacity:1;transform:none;}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <a href="#" class="logo" aria-label="Pitch"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 155 40" fill="none" class="logo-mark" aria-hidden="true">
+  <path d="M4 34 L20 6 L36 34 Z" fill="none" stroke="#C1440E" stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="20" cy="22" r="3" fill="#C1440E"/>
+  <text x="44" y="30" font-family="Verdana, Syne, sans-serif" font-size="28" font-weight="700" fill="#2A241C" letter-spacing="0.06em">PITCH</text>
+</svg></a>
+    <nav>
+      <a href="#first-visit">First visit</a>
+      <a href="#climbing">Bouldering &amp; rope</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#book" class="btn">Try free</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">☰</button>
+  </div>
+</header>
+
+<div class="mob-overlay" id="mob-overlay" hidden></div>
+<nav class="mob-nav" id="mob-nav" hidden>
+  <button class="mob-close" id="mob-close" aria-label="Close menu">✕</button>
+  <a href="#first-visit">First visit</a>
+  <a href="#climbing">Bouldering &amp; rope</a>
+  <a href="#pricing">Pricing</a>
+  <a href="#book" class="btn">Try free</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-copy">
+    <span class="label">Bouldering · [City]</span>
+    <h1 class="dh">Fun boulders.<br>Good vibes.</h1>
+    <p class="sub">Never climbed before? Most of our members hadn't either. Your first session is free — shoes and chalk included.</p>
+    <a href="#book" class="btn">Book a free intro</a>
+    <p class="trust">No experience needed · Gear included · 30-day money-back on memberships</p>
+  </div>
+  <div class="ph">
+    <img src="https://images.unsplash.com/photo-1522163182402-834f871fd851?auto=format&fit=crop&w=1100&q=80" alt="Climber on the bouldering wall at Pitch">
+  </div>
+</section>
+
+<section class="first-visit" id="first-visit">
+  <div class="wrap">
+    <span class="label" style="color:rgba(255,255,255,.7);">New here</span>
+    <h2 class="dh reveal" style="margin-top:10px;">Try now. Worry about paying later.</h2>
+    <p class="reveal">A free intro session. A 30-day money-back guarantee on your first month. And day passes if you're not ready to commit. We'd rather you climb once than never show up because the website scared you.</p>
+    <div class="risk reveal">
+      <div class="risk-item"><h3>Free intro</h3><p>30 minutes with a staff member. Learn how to fall safely, read a grade, and finish a route.</p></div>
+      <div class="risk-item"><h3>Gear included</h3><p>Shoes and chalk for your first three visits. After that, rentals are $6.</p></div>
+      <div class="risk-item"><h3>30-day guarantee</h3><p>Join and don't love it? Full refund within 30 days. No argument.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="climbing">
+  <div class="wrap">
+    <span class="label">On the wall</span>
+    <h2 class="dh reveal" style="margin-top:10px;font-size:clamp(1.8rem,4vw,2.8rem);">Bouldering and rope</h2>
+    <div class="types">
+      <div class="type reveal">
+        <span class="label">No harness</span>
+        <h3>Bouldering</h3>
+        <p>Short walls over thick mats. Routes reset every week. Most members climb here — it's social, quick, and you don't need a partner.</p>
+        <div class="meta">Grades V0–V10 · 4,200 sq ft</div>
+      </div>
+      <div class="type reveal">
+        <span class="label">With a rope</span>
+        <h3>Top rope &amp; lead</h3>
+        <p>Taller walls, harness required. Staff can belay you on your first visit. Take our belay class if you want to climb with friends.</p>
+        <div class="meta">Belay cert required · Classes Saturdays</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
+  <div class="wrap story">
+    <div class="ph reveal">
+      <img src="https://images.unsplash.com/photo-1564760050486-fb1b97f9f8e6?auto=format&fit=crop&w=700&q=80" alt="Founders at Pitch climbing gym">
+    </div>
+    <div class="reveal">
+      <span class="label">Our gym</span>
+      <h2 class="dh" style="margin-top:10px;font-size:clamp(1.6rem,4vw,2.4rem);">Started by people who'd only climbed three times</h2>
+      <p>[Owner Name] opened Pitch in [Year] after getting hooked on a trip to [City/Region]. The gym is built for people who walk in curious and leave sweaty — not for climbers who already know what a crimp is.</p>
+      <p>We set new routes every Tuesday. The coffee in the lobby is decent. The community is the reason most people stay.</p>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <span class="label">Pricing</span>
+    <h2 class="dh reveal" style="margin-top:10px;font-size:clamp(1.6rem,4vw,2.4rem);">On the website. Not behind a form.</h2>
+    <div class="prices reveal">
+      <div class="price"><div class="amt">Free</div><div class="d">Intro session</div></div>
+      <div class="price"><div class="amt">$22</div><div class="d">Day pass</div></div>
+      <div class="price"><div class="amt">$79</div><div class="d">/ month · 24/7 access</div></div>
+    </div>
+    <p class="trust reveal" style="margin-top:20px;">30-day money-back guarantee on all monthly memberships.</p>
+  </div>
+</section>
+
+<section id="proof">
+  <div class="wrap">
+    <span class="label">Climbers</span>
+    <h2 class="dh reveal" style="margin-top:10px;font-size:clamp(1.5rem,4vw,2.2rem);">First-timers who stayed</h2>
+    <div class="proof-grid">
+      <blockquote class="quote reveal"><p>I was terrified of looking stupid. The intro session took 30 minutes and I sent my first V1 that same day.</p><cite>Nina K. · [Suburb]</cite></blockquote>
+      <blockquote class="quote reveal"><p>My kid climbs here Tuesdays. I started bouldering on the side and now we're both here three nights a week.</p><cite>David F. · [Suburb]</cite></blockquote>
+    </div>
+  </div>
+</section>
+
+<section id="book">
+  <div class="wrap">
+    <div class="book-grid reveal">
+      <div>
+        <span class="label">Book</span>
+        <h2 class="dh" style="margin-top:10px;font-size:clamp(1.5rem,4vw,2.2rem);">Free intro session</h2>
+        <p style="color:var(--muted);text-wrap:pretty;">Wear comfortable clothes. We'll handle shoes, chalk, and a quick tour. Takes about 45 minutes total.</p>
+        <p class="trust" style="margin-top:16px;">What happens next: we'll text you to pick a time within 24 hours.</p>
+      </div>
+      <form class="form" action="#" method="post">
+        <div class="field"><label for="name">Your name</label><input type="text" id="name" name="name" placeholder="Your first name" autocomplete="name" required></div>
+        <div class="field"><label for="email">Email</label><input type="email" id="email" name="email" placeholder="you@email.com" autocomplete="email" required></div>
+        <div class="field"><label for="phone">Phone</label><input type="tel" id="phone" name="phone" placeholder="So we can schedule your intro" autocomplete="tel" required></div>
+        <button type="submit" class="btn">Book my free intro</button>
+        <p class="trust">No credit card required</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div><div class="logo" aria-label="Pitch"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 155 40" fill="none" class="logo-mark" aria-hidden="true">
+  <path d="M4 34 L20 6 L36 34 Z" fill="none" stroke="#C1440E" stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="20" cy="22" r="3" fill="#C1440E"/>
+  <text x="44" y="30" font-family="Verdana, Syne, sans-serif" font-size="28" font-weight="700" fill="#2A241C" letter-spacing="0.06em">PITCH</text>
+</svg></div><p style="max-width:26ch;margin-top:8px;">Bouldering and rope climbing in [City].</p></div>
+      <div><h5>Contact</h5><a href="tel:[phone]">[phone]</a><a href="mailto:[email]">[email]</a><p style="margin-top:8px;"><a href="https://maps.google.com">[Street address]<br>[City]</a></p></div>
+      <div><h5>Hours</h5><p>Mon–Fri · 6am–11pm<br>Sat–Sun · 8am–10pm</p></div>
+      <div><h5>Links</h5><a href="#pricing">Pricing</a><a href="#book">Free intro</a></div>
+    </div>
+    <div class="fbar"><span>© [Gym Name]</span><span>Instagram · Facebook</span></div>
+  </div>
+</footer>
+
+<script>
+  document.body.classList.add('js');
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.15});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+  var burger=document.getElementById('burger'),mobNav=document.getElementById('mob-nav'),mobOverlay=document.getElementById('mob-overlay'),mobClose=document.getElementById('mob-close');
+  function openMenu(){mobNav.hidden=false;mobOverlay.hidden=false;requestAnimationFrame(function(){mobNav.classList.add('open');mobOverlay.classList.add('open');});document.body.classList.add('menu-open');burger.setAttribute('aria-expanded','true');}
+  function closeMenu(){mobNav.classList.remove('open');mobOverlay.classList.remove('open');document.body.classList.remove('menu-open');burger.setAttribute('aria-expanded','false');setTimeout(function(){mobNav.hidden=true;mobOverlay.hidden=true;},200);}
+  burger.addEventListener('click',openMenu);mobClose.addEventListener('click',closeMenu);mobOverlay.addEventListener('click',closeMenu);
+  mobNav.querySelectorAll('a').forEach(function(a){a.addEventListener('click',closeMenu);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeMenu();});
+</script>
+</body>
+</html>

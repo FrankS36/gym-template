@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book a Session — Still Recovery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#18181A;--surface:#222224;--text:#E8E4DE;--muted:#94908a;--line:#333;--accent:#A8957B;--display:"Libre Baskerville",Georgia,serif;--ui:"Jost",system-ui,sans-serif;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:var(--ui);background:var(--bg);color:var(--text);line-height:1.55;}
+  .page{max-width:420px;margin:0 auto;padding:48px 28px 64px;}
+  .label{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:#C4B5A0;}
+  h1{font-family:var(--display);font-size:clamp(1.6rem,6vw,2.2rem);font-weight:400;margin:14px 0 16px;line-height:1.25;text-wrap:balance;}
+  .sub{color:var(--muted);margin-bottom:28px;font-size:.92rem;text-wrap:pretty;}
+  .field{margin-bottom:12px;}
+  .field label{display:block;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;}
+  .field input,.field select{width:100%;padding:13px 14px;background:var(--surface);border:1px solid var(--line);color:var(--text);font-family:var(--ui);}
+  .field input:focus,.field select:focus{outline:1px solid var(--accent);}
+  .btn{display:flex;justify-content:center;width:100%;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;padding:15px;background:var(--accent);color:var(--bg);border:none;cursor:pointer;margin-top:8px;}
+  .trust{font-size:.72rem;color:var(--muted);text-align:center;margin-top:12px;}
+  .next{font-size:.76rem;color:var(--muted);margin-top:24px;}
+  .top{display:flex;align-items:center;justify-content:center;gap:14px;padding:18px 28px;border-bottom:1px solid var(--line);}
+  .top-logo{display:inline-flex;align-items:center;line-height:0;text-decoration:none;flex-shrink:0;}
+  .top-logo .logo-mark{height:22px;width:auto;display:block;overflow:visible;}
+  .top-sep{color:var(--line);font-weight:300;user-select:none;}
+  .top-city{font-size:.78rem;font-weight:500;color:var(--muted);letter-spacing:.04em;}
+
+</style>
+</head>
+<body>
+<div class="top">
+  <a href="index.html" class="top-logo" aria-label="Still"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 95 36" fill="none" class="logo-mark" aria-hidden="true">
+  <text x="0" y="28" font-family="Georgia, Libre Baskerville, serif" font-size="32" font-weight="400" fill="#E8E4DE" letter-spacing="0.08em">Still</text>
+  <line x1="0" y1="34" x2="95" y2="34" stroke="#A8957B" stroke-width="1"/>
+</svg></a>
+  <span class="top-sep" aria-hidden="true">·</span>
+  <span class="top-city">[City]</span>
+</div>
+<main class="page">
+  <span class="label">First visit · $[35]</span>
+  <h1>Sauna, cold plunge, or contrast — book your first session.</h1>
+  <p class="sub">Recovery studio in [City]. 4 people max. Towels included. By appointment only.</p>
+  <form action="#" method="post">
+    <div class="field"><label for="name">Your name</label><input type="text" id="name" name="name" placeholder="Your first name" autocomplete="name" required></div>
+    <div class="field"><label for="email">Email</label><input type="email" id="email" name="email" placeholder="you@email.com" autocomplete="email" required></div>
+    <div class="field"><label for="phone">Phone</label><input type="tel" id="phone" name="phone" placeholder="For booking confirmation" autocomplete="tel" required></div>
+    <div class="field">
+      <label for="session">Session type</label>
+      <select id="session" name="session" required>
+        <option value="">Select a session</option>
+        <option value="first">First visit — $[35]</option>
+        <option value="contrast">Contrast session — $[55]</option>
+      </select>
+    </div>
+    <button type="submit" class="btn">Book my session</button>
+    <p class="trust">Cancel up to 12 hours before · No membership required</p>
+  </form>
+  <p class="next">What happens next: confirmation email with your session time and what to bring.</p>
+</main>
+</body>
+</html>

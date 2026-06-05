@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Class — Sattva Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#FAF8F5;--surface:#fff;--text:#2C332E;--muted:#6B756C;--line:#E5E0D8;--sage:#5C7A6B;--display:"Cormorant Garamond",Georgia,serif;--ui:"Outfit",system-ui,sans-serif;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:var(--ui);background:var(--bg);color:var(--text);line-height:1.6;}
+  .page{max-width:480px;margin:0 auto;padding:48px 28px 64px;}
+  .label{font-weight:600;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--sage);}
+  h1{font-family:var(--display);font-size:clamp(2.2rem,8vw,3.2rem);font-weight:500;line-height:1.1;margin:14px 0 18px;text-wrap:balance;}
+  h1 em{font-style:italic;color:var(--sage);}
+  .sub{color:var(--muted);margin-bottom:24px;text-wrap:pretty;}
+  .rating{font-size:.8rem;color:var(--muted);margin-bottom:28px;}
+  .field{margin-bottom:14px;}
+  .field label{display:block;font-size:.72rem;color:var(--muted);margin-bottom:6px;}
+  .field input{width:100%;padding:14px;border:1px solid var(--line);border-radius:4px;font-family:var(--ui);}
+  .field input:focus{outline:2px solid var(--sage);}
+  .btn{display:flex;justify-content:center;width:100%;padding:16px;background:var(--sage);color:#fff;border:none;border-radius:4px;font-family:var(--ui);font-weight:500;cursor:pointer;margin-top:8px;}
+  .trust{font-size:.75rem;color:var(--muted);text-align:center;margin-top:12px;}
+  .next{font-size:.78rem;color:var(--muted);margin-top:24px;}
+  .quote{margin-top:36px;padding-top:24px;border-top:1px solid var(--line);}
+  .quote p{font-family:var(--display);font-size:1.1rem;font-style:italic;margin-bottom:10px;text-wrap:pretty;}
+  .quote cite{font-size:.75rem;color:var(--muted);font-style:normal;}
+  .top{display:flex;align-items:center;justify-content:center;gap:14px;padding:18px 28px;border-bottom:1px solid var(--line);}
+  .top-logo{display:inline-flex;align-items:center;line-height:0;text-decoration:none;flex-shrink:0;}
+  .top-logo .logo-mark{height:22px;width:auto;display:block;overflow:visible;}
+  .top-sep{color:var(--line);font-weight:300;user-select:none;}
+  .top-city{font-size:.78rem;font-weight:500;color:var(--muted);letter-spacing:.04em;}
+
+</style>
+</head>
+<body>
+<div class="top">
+  <a href="index.html" class="top-logo" aria-label="Sattva"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 130 40" fill="none" class="logo-mark" aria-hidden="true">
+  <circle cx="8" cy="20" r="5" fill="#5C7A6B"/>
+  <text x="20" y="28" font-family="Georgia, Cormorant Garamond, serif" font-size="30" font-weight="600" fill="#5C7A6B">Sattva</text>
+</svg></a>
+  <span class="top-sep" aria-hidden="true">·</span>
+  <span class="top-city">[City]</span>
+</div>
+<main class="page">
+  <span class="label">Complimentary first class</span>
+  <h1>Your first class is <em>on us.</em></h1>
+  <p class="sub">Yoga and Pilates in [City]. Wear something comfortable — we have mats and props. All levels welcome.</p>
+  <p class="rating">Rated <strong>4.9 on Google</strong> · [140+] reviews</p>
+  <form action="#" method="post">
+    <div class="field"><label for="name">Your name</label><input type="text" id="name" name="name" placeholder="Your first name" autocomplete="name" required></div>
+    <div class="field"><label for="email">Email</label><input type="email" id="email" name="email" placeholder="you@email.com" autocomplete="email" required></div>
+    <div class="field"><label for="phone">Phone</label><input type="tel" id="phone" name="phone" placeholder="Optional — for reminders" autocomplete="tel"></div>
+    <button type="submit" class="btn">Book my free class</button>
+    <p class="trust">No credit card required · Cancel anytime</p>
+  </form>
+  <p class="next">What happens next: we'll email you within 24 hours to confirm your class.</p>
+  <blockquote class="quote"><p>"I'd never done yoga. Foundations made me feel like the studio was built for people exactly like me."</p><cite>Helen W. · [Suburb]</cite></blockquote>
+</main>
+</body>
+</html>

@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Basecamp — Family Fitness &amp; Martial Arts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#fff;--surface:#F8F9F7;--text:#1E2A22;--muted:#5C6B5E;
+    --line:#E2E8E0;--coral:#FF6B35;--coral-dk:#e55a28;
+    --forest:#2D6A4F;--sun:#FFD166;
+    --maxw:1180px;
+    --display:"Fredoka",system-ui,sans-serif;
+    --ui:"Nunito Sans",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:var(--ui);background:var(--bg);color:var(--text);line-height:1.55;font-size:16px;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+  body.menu-open{overflow:hidden;}
+  a{color:inherit;text-decoration:none;}
+  img{display:block;}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px;}
+  .label{font-weight:700;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--forest);}
+  .trust{font-size:.78rem;color:var(--muted);margin-top:14px;}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:600;font-size:.85rem;padding:16px 28px;min-height:48px;background:var(--coral);color:#fff;border:none;border-radius:12px;cursor:pointer;transition:.18s;}
+  .btn:hover{background:var(--coral-dk);}
+  .btn-forest{background:var(--forest);}
+  .btn-forest:hover{background:#245a42;}
+
+  .dh{font-family:var(--display);font-weight:600;line-height:1.05;text-wrap:balance;}
+
+  header{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);}
+  
+  .logo{display:inline-flex;align-items:center;flex-shrink:0;line-height:0;text-decoration:none;overflow:visible;}
+  .logo-mark{height:36px;width:auto;display:block;overflow:visible;}
+  footer .logo-mark{height:30px;}
+
+  header .bar{min-height:60px;}
+  header .bar{display:flex;align-items:center;justify-content:space-between;padding:16px 28px;}
+  nav{display:flex;align-items:center;gap:24px;}
+  nav a{font-weight:600;font-size:.8rem;color:var(--muted);}
+  nav a:hover{color:var(--coral);}
+  .burger{display:none;background:none;border:none;font-size:1.4rem;cursor:pointer;min-width:44px;min-height:44px;}
+
+  .mob-overlay{position:fixed;inset:0;background:rgba(30,42,34,.4);z-index:150;opacity:0;pointer-events:none;transition:opacity .2s;}
+  .mob-overlay.open{opacity:1;pointer-events:auto;}
+  .mob-nav{position:fixed;top:0;right:0;width:min(300px,85vw);height:100dvh;background:#fff;z-index:200;padding:72px 28px;border-radius:16px 0 0 16px;transform:translateX(100%);transition:transform .2s;display:flex;flex-direction:column;gap:16px;}
+  .mob-nav.open{transform:translateX(0);}
+  .mob-nav a{font-family:var(--display);font-weight:600;padding:12px 0;border-bottom:1px solid var(--line);}
+  .mob-close{position:absolute;top:16px;right:16px;background:none;border:none;font-size:1.4rem;cursor:pointer;min-width:44px;min-height:44px;}
+  @media(max-width:900px){nav{display:none;}.burger{display:flex;align-items:center;justify-content:center;}}
+
+  .hero{padding:120px 0 80px;background:var(--surface);}
+  .hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;}
+  .hero .dh{font-size:clamp(2.6rem,7vw,4.5rem);}
+  .hero .dh .coral{color:var(--coral);}
+  .hero .sub{font-size:1.05rem;color:var(--muted);max-width:40ch;margin:20px 0 28px;text-wrap:pretty;}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:12px;}
+  .hero .ph{border-radius:16px;overflow:hidden;aspect-ratio:4/3;}
+  .hero .ph img{width:100%;height:100%;object-fit:cover;}
+  @media(max-width:860px){.hero-grid{grid-template-columns:1fr;}.hero .ph{order:-1;}}
+
+  section{padding:clamp(64px,9vw,100px) 0;}
+
+  .ages{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px;}
+  .age{background:var(--surface);border-radius:16px;padding:24px 20px;border:2px solid transparent;transition:.18s;}
+  .age:hover{border-color:var(--coral);}
+  .age .tag{display:inline-block;font-size:.65rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:20px;background:var(--sun);color:var(--text);margin-bottom:12px;}
+  .age h3{font-family:var(--display);font-size:1.2rem;margin-bottom:8px;}
+  .age p{font-size:.85rem;color:var(--muted);text-wrap:pretty;}
+  @media(max-width:800px){.ages{grid-template-columns:repeat(2,1fr);}}
+  @media(max-width:480px){.ages{grid-template-columns:1fr;}}
+
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px;}
+  .step{text-align:center;padding:28px 20px;}
+  .step .num{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;background:var(--forest);color:#fff;font-family:var(--display);font-size:1.2rem;font-weight:600;margin-bottom:16px;}
+  .step h3{font-family:var(--display);font-size:1.1rem;margin-bottom:8px;}
+  .step p{font-size:.88rem;color:var(--muted);text-wrap:pretty;}
+  @media(max-width:700px){.steps{grid-template-columns:1fr;}}
+
+  .badges{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px;}
+  .badge{font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:10px 16px;border-radius:8px;background:var(--surface);border:1px solid var(--line);color:var(--forest);}
+
+  .proof{background:var(--surface);}
+  .proof-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:36px;}
+  .quote{background:#fff;border-radius:16px;padding:28px;border-left:4px solid var(--coral);}
+  .quote .who{font-weight:700;font-size:.9rem;margin-bottom:4px;}
+  .quote .role{font-size:.75rem;color:var(--muted);margin-bottom:14px;}
+  .quote p{font-size:.95rem;color:var(--text);text-wrap:pretty;}
+  @media(max-width:700px){.proof-grid{grid-template-columns:1fr;}}
+
+  .prices{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px;}
+  .price{background:var(--surface);border-radius:16px;padding:28px;text-align:center;}
+  .price.highlight{background:var(--forest);color:#fff;}
+  .price.highlight .d{color:rgba(255,255,255,.75);}
+  .price .amt{font-family:var(--display);font-size:2.2rem;color:var(--coral);font-variant-numeric:tabular-nums;}
+  .price.highlight .amt{color:var(--sun);}
+  .price .d{font-size:.75rem;color:var(--muted);margin-top:8px;}
+  @media(max-width:700px){.prices{grid-template-columns:1fr;}}
+
+  .book-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start;background:var(--surface);border-radius:16px;padding:40px;}
+  .book .sub{color:var(--muted);margin-top:14px;text-wrap:pretty;}
+  .form{background:#fff;border-radius:12px;padding:28px;border:1px solid var(--line);}
+  .form h3{font-family:var(--display);font-size:1rem;margin-bottom:20px;}
+  .field{margin-bottom:14px;}
+  .field label{display:block;font-size:.75rem;font-weight:600;color:var(--muted);margin-bottom:6px;}
+  .field input,.field select{width:100%;padding:14px;border:1px solid var(--line);border-radius:8px;font-family:var(--ui);}
+  .field input:focus,.field select:focus{outline:2px solid var(--coral);}
+  .form .btn{width:100%;margin-top:6px;}
+  .form .trust{text-align:center;}
+  @media(max-width:800px){.book-grid{grid-template-columns:1fr;padding:28px;}}
+
+  footer{padding:56px 0 32px;border-top:1px solid var(--line);}
+  .fgrid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:28px;margin-bottom:32px;}
+  footer h5{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;}
+  footer p,footer a{font-size:.88rem;color:var(--muted);}
+  footer a{display:block;padding:4px 0;}
+  footer a:hover{color:var(--coral);}
+  .fbar{border-top:1px solid var(--line);padding-top:18px;font-size:.75rem;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+  @media(max-width:800px){.fgrid{grid-template-columns:1fr 1fr;}}
+
+  body.js .reveal{opacity:0;transform:translateY(16px);transition:opacity .5s,transform .5s;}
+  body.js .reveal.in{opacity:1;transform:none;}
+  @media(prefers-reduced-motion:reduce){body.js .reveal{opacity:1;transform:none;}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <a href="#" class="logo" aria-label="Basecamp"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 175 40" fill="none" class="logo-mark" aria-hidden="true">
+  <path d="M6 32 L18 12 L30 32 Z" fill="#FF6B35"/>
+  <rect x="14" y="32" width="8" height="4" fill="#2D6A4F"/>
+  <text x="38" y="28" font-family="Verdana, Fredoka, sans-serif" font-size="24" font-weight="600" fill="#2D6A4F">Basecamp</text>
+</svg></a>
+    <nav>
+      <a href="#programs">Programs</a>
+      <a href="#dayone">Day one</a>
+      <a href="#parents">Parents</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#book" class="btn">Free Class</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">☰</button>
+  </div>
+</header>
+
+<div class="mob-overlay" id="mob-overlay" hidden></div>
+<nav class="mob-nav" id="mob-nav" hidden>
+  <button class="mob-close" id="mob-close" aria-label="Close menu">✕</button>
+  <a href="#programs">Programs</a>
+  <a href="#dayone">Day one</a>
+  <a href="#parents">Parents</a>
+  <a href="#pricing">Pricing</a>
+  <a href="#book" class="btn">Free Class</a>
+</nav>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="label">Martial arts · Fitness · [City]</span>
+      <h1 class="dh">A gym for the <span class="coral">whole family.</span></h1>
+      <p class="sub">Kids classes, teen programs, and adult training under one roof. Everyone trains at their level — and you can all be here at the same time.</p>
+      <div class="hero-cta">
+        <a href="#book" class="btn">Book a free kids class</a>
+        <a href="#book" class="btn btn-forest">Book a free adult class</a>
+      </div>
+      <p class="trust">No experience needed · Background-checked coaches · First class free</p>
+    </div>
+    <div class="ph reveal">
+      <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=900&q=80" alt="Family martial arts class at Basecamp">
+    </div>
+  </div>
+</section>
+
+<section id="programs">
+  <div class="wrap">
+    <span class="label">Programs</span>
+    <h2 class="dh reveal" style="margin-top:12px;font-size:clamp(2rem,5vw,3.2rem);">Something for every age</h2>
+    <div class="ages">
+      <div class="age reveal">
+        <span class="tag">Ages 3–5</span>
+        <h3>Tots</h3>
+        <p>Listening, balance, and fun. 30-minute classes with games that secretly teach coordination.</p>
+      </div>
+      <div class="age reveal">
+        <span class="tag">Ages 6–9</span>
+        <h3>Juniors</h3>
+        <p>Fundamentals of karate and BJJ. Focus, respect, and confidence — without the pressure.</p>
+      </div>
+      <div class="age reveal">
+        <span class="tag">Ages 10–14</span>
+        <h3>Teens</h3>
+        <p>More technical training, light sparring for those ready. A room that takes them seriously.</p>
+      </div>
+      <div class="age reveal">
+        <span class="tag">Ages 15+</span>
+        <h3>Adults</h3>
+        <p>BJJ, kickboxing, and strength classes. Beginners and parents welcome — seriously.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="dayone" style="background:var(--surface);">
+  <div class="wrap">
+    <span class="label">New here?</span>
+    <h2 class="dh reveal" style="margin-top:12px;font-size:clamp(2rem,5vw,3rem);">What to expect on day one</h2>
+    <div class="steps">
+      <div class="step reveal">
+        <div class="num">1</div>
+        <h3>Arrive 10 min early</h3>
+        <p>We'll get your kid into a uniform (loaner if needed) and show you where to watch or wait.</p>
+      </div>
+      <div class="step reveal">
+        <div class="num">2</div>
+        <h3>Meet the coach</h3>
+        <p>Every beginner gets paired with a coach who knows their name before class starts.</p>
+      </div>
+      <div class="step reveal">
+        <div class="num">3</div>
+        <h3>They train. You watch.</h3>
+        <p>Parents are welcome on the mats for tots, in the viewing area for everyone else. No pressure to commit.</p>
+      </div>
+    </div>
+    <div class="badges reveal">
+      <span class="badge">First aid certified</span>
+      <span class="badge">Background checks</span>
+      <span class="badge">Max 8 kids per class</span>
+      <span class="badge">No long-term contracts</span>
+    </div>
+  </div>
+</section>
+
+<section class="proof" id="parents">
+  <div class="wrap">
+    <span class="label">Parents</span>
+    <h2 class="dh reveal" style="margin-top:12px;font-size:clamp(2rem,5vw,3rem);">Why families stay</h2>
+    <p class="trust reveal">Rated <strong>4.9 on Google</strong> · [200+] reviews</p>
+    <div class="proof-grid">
+      <blockquote class="quote reveal">
+        <div class="who">Michelle &amp; Tom R.</div>
+        <div class="role">Parents of two · [Suburb]</div>
+        <p>Both our kids train here and I started adult BJJ last year. Having everyone at the same gym on the same night changed our Tuesday completely.</p>
+      </blockquote>
+      <blockquote class="quote reveal">
+        <div class="who">Angela K.</div>
+        <div class="role">Parent · [Suburb]</div>
+        <p>My daughter was shy. Six months in, she volunteered to demonstrate a technique in front of the class. I cried in the parking lot.</p>
+      </blockquote>
+      <blockquote class="quote reveal">
+        <div class="who">David M.</div>
+        <div class="role">Parent &amp; member · [Suburb]</div>
+        <p>I checked the background checks, the first aid certs, the class sizes. Then I checked if my son wanted to come back. He did. That was enough.</p>
+      </blockquote>
+      <blockquote class="quote reveal">
+        <div class="who">Lisa &amp; James P.</div>
+        <div class="role">Parents · [Suburb]</div>
+        <p>No pushy sales after the free class. They just emailed us the schedule and let us decide. We signed up a week later on our own terms.</p>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <span class="label">Pricing</span>
+    <h2 class="dh reveal" style="margin-top:12px;font-size:clamp(2rem,5vw,3rem);">Family-friendly rates</h2>
+    <div class="prices reveal">
+      <div class="price"><div class="amt">Free</div><div class="d">First class · any program</div></div>
+      <div class="price highlight"><div class="amt">$[xx]</div><div class="d">Family plan / month</div></div>
+      <div class="price"><div class="amt">$[xx]</div><div class="d">Single child / month</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="book">
+  <div class="wrap">
+    <div class="book-grid reveal">
+      <div>
+        <span class="label">Get started</span>
+        <h2 class="dh" style="margin-top:12px;font-size:clamp(1.8rem,4vw,2.8rem);">Book a free class</h2>
+        <p class="sub">Kids or adults — first class is always free. Tell us who you're booking for and we'll match the right program.</p>
+        <p class="trust" style="margin-top:20px;">What happens next: we'll call within 24 hours to confirm your class time and answer parent questions.</p>
+      </div>
+      <form class="form" action="#" method="post">
+        <h3>Reserve a free class</h3>
+        <div class="field">
+          <label for="name">Parent or adult name</label>
+          <input type="text" id="name" name="name" placeholder="Your first name" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="you@email.com" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label for="phone">Phone</label>
+          <input type="tel" id="phone" name="phone" placeholder="So we can confirm your class" autocomplete="tel" required>
+        </div>
+        <div class="field">
+          <label for="program">Booking for</label>
+          <select id="program" name="program" required>
+            <option value="">Select a program</option>
+            <option value="tots">Tots (ages 3–5)</option>
+            <option value="juniors">Juniors (ages 6–9)</option>
+            <option value="teens">Teens (ages 10–14)</option>
+            <option value="adult">Adult class</option>
+          </select>
+        </div>
+        <button type="submit" class="btn">Book my free class</button>
+        <p class="trust">No credit card required · No pressure</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div><div class="logo" aria-label="Basecamp"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 175 40" fill="none" class="logo-mark" aria-hidden="true">
+  <path d="M6 32 L18 12 L30 32 Z" fill="#FF6B35"/>
+  <rect x="14" y="32" width="8" height="4" fill="#2D6A4F"/>
+  <text x="38" y="28" font-family="Verdana, Fredoka, sans-serif" font-size="24" font-weight="600" fill="#2D6A4F">Basecamp</text>
+</svg></div><p style="max-width:30ch;margin-top:10px;">Family martial arts and fitness in [City]. Kids, teens, and adults.</p></div>
+      <div><h5>Contact</h5><a href="tel:[phone]">[phone]</a><a href="mailto:[email]">[email]</a><p style="margin-top:8px;"><a href="https://maps.google.com">[Street address]<br>[City]</a></p></div>
+      <div><h5>Hours</h5><p>Mon–Fri · 3pm–9pm<br>Sat · 9am–2pm<br>Sun · Closed</p></div>
+      <div><h5>Links</h5><a href="#programs">Programs</a><a href="#pricing">Pricing</a><a href="#book">Free class</a></div>
+    </div>
+    <div class="fbar"><span>© [Gym Name]</span><span>Instagram · Facebook</span></div>
+  </div>
+</footer>
+
+<script>
+  document.body.classList.add('js');
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.15});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+  var burger=document.getElementById('burger'),mobNav=document.getElementById('mob-nav'),mobOverlay=document.getElementById('mob-overlay'),mobClose=document.getElementById('mob-close');
+  function openMenu(){mobNav.hidden=false;mobOverlay.hidden=false;requestAnimationFrame(function(){mobNav.classList.add('open');mobOverlay.classList.add('open');});document.body.classList.add('menu-open');burger.setAttribute('aria-expanded','true');}
+  function closeMenu(){mobNav.classList.remove('open');mobOverlay.classList.remove('open');document.body.classList.remove('menu-open');burger.setAttribute('aria-expanded','false');setTimeout(function(){mobNav.hidden=true;mobOverlay.hidden=true;},200);}
+  burger.addEventListener('click',openMenu);mobClose.addEventListener('click',closeMenu);mobOverlay.addEventListener('click',closeMenu);
+  mobNav.querySelectorAll('a').forEach(function(a){a.addEventListener('click',closeMenu);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeMenu();});
+</script>
+</body>
+</html>

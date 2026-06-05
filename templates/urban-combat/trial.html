@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Class — Ironworks</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#111;--surface:#1a1a1a;--text:#fff;--muted:#9a9a9a;--line:#2e2e2e;--accent:#C41E1E;--display:"Oswald",Impact,sans-serif;--ui:"Barlow",system-ui,sans-serif;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:var(--ui);background:var(--bg);color:var(--text);line-height:1.5;}
+  img{display:block;max-width:100%;}
+x 28px;text-align:center;border-bottom:2px solid var(--accent);}
+  .page{max-width:480px;margin:0 auto;padding:48px 28px 64px;border-left:4px solid var(--accent);}
+  .label{font-weight:600;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);}
+  h1{font-family:var(--display);font-size:clamp(2.6rem,9vw,3.8rem);text-transform:uppercase;line-height:.95;margin:14px 0 18px;text-wrap:balance;}
+  .sub{color:var(--muted);margin-bottom:24px;text-wrap:pretty;}
+  .rating{font-size:.8rem;color:var(--muted);margin-bottom:28px;}
+  .rating strong{color:#fff;}
+  .field{margin-bottom:12px;}
+  .field label{display:block;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;}
+  .field input{width:100%;padding:14px;background:var(--surface);border:1px solid var(--line);color:#fff;font-family:var(--ui);}
+  .field input:focus{outline:2px solid var(--accent);}
+  .btn{display:flex;justify-content:center;width:100%;font-family:var(--display);font-weight:600;font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;padding:16px;background:var(--accent);color:#fff;border:none;cursor:pointer;margin-top:8px;}
+  .trust{font-size:.72rem;color:var(--muted);text-align:center;margin-top:12px;}
+  .next{font-size:.78rem;color:var(--muted);margin-top:24px;}
+  .quote{margin-top:32px;padding-top:20px;border-top:1px solid var(--line);}
+  .quote p{font-size:.9rem;color:var(--muted);margin-bottom:8px;font-style:italic;text-wrap:pretty;}
+  .quote cite{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;font-style:normal;}
+  .top{display:flex;align-items:center;justify-content:center;gap:14px;padding:18px 28px;border-bottom:1px solid var(--line);}
+  .top-logo{display:inline-flex;align-items:center;line-height:0;text-decoration:none;flex-shrink:0;}
+  .top-logo .logo-mark{height:22px;width:auto;display:block;overflow:visible;}
+  .top-sep{color:var(--line);font-weight:300;user-select:none;}
+  .top-city{font-size:.78rem;font-weight:500;color:var(--muted);letter-spacing:.04em;}
+
+</style>
+</head>
+<body>
+<div class="top">
+  <a href="index.html" class="top-logo" aria-label="Ironworks"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 36" fill="none" class="logo-mark" aria-hidden="true">
+  <path d="M0 0 L6 36 L10 36 L4 0 Z" fill="#C41E1E"/>
+  <text x="16" y="27" font-family="Arial Narrow, Oswald, sans-serif" font-size="26" font-weight="700" fill="#FFFFFF" letter-spacing="0.1em">IRONWORKS</text>
+</svg></a>
+  <span class="top-sep" aria-hidden="true">·</span>
+  <span class="top-city">[City]</span>
+</div>
+<main class="page">
+  <span class="label">Free first class</span>
+  <h1>First class free. No experience. Gear provided.</h1>
+  <p class="sub">MMA, boxing, and Muay Thai in [City]. We'll put you in fundamentals — no sparring until you're ready.</p>
+  <p class="rating">Rated <strong>4.9 on Google</strong> · [95+] reviews</p>
+  <form action="#" method="post">
+    <div class="field"><label for="name">Your name</label><input type="text" id="name" name="name" placeholder="Your first name" autocomplete="name" required></div>
+    <div class="field"><label for="email">Email</label><input type="email" id="email" name="email" placeholder="you@email.com" autocomplete="email" required></div>
+    <div class="field"><label for="phone">Phone</label><input type="tel" id="phone" name="phone" placeholder="So we can confirm your class" autocomplete="tel" required></div>
+    <button type="submit" class="btn">Claim my free class</button>
+    <p class="trust">No credit card required · Cancel anytime</p>
+  </form>
+  <p class="next">What happens next: we'll text you within 24 hours with your class time and what to bring.</p>
+  <blockquote class="quote"><p>"I walked in at 38 never having thrown a punch. Six months later I had my first amateur bout."</p><cite>Mike R. · [Suburb]</cite></blockquote>
+</main>
+</body>
+</html>

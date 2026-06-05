@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Week — Forge Performance Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0D0D0D; --surface:#161616; --text:#F5F5F5; --muted:#8A8A8A;
+    --line:#2A2A2A; --accent:#E8FF00;
+    --display:"Bebas Neue",Impact,sans-serif;
+    --ui:"IBM Plex Sans",-apple-system,system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:var(--ui);background:var(--bg);color:var(--text);line-height:1.5;font-size:16px;}
+  img{display:block;max-width:100%;}
+
+  .top{display:flex;align-items:center;justify-content:center;gap:14px;padding:18px 28px;border-bottom:1px solid var(--line);}
+  .top-logo{display:inline-flex;align-items:center;line-height:0;text-decoration:none;flex-shrink:0;}
+  .top-logo .logo-mark{height:22px;width:auto;display:block;overflow:visible;}
+  .top-sep{color:var(--line);font-weight:300;user-select:none;}
+  .top-city{font-size:.78rem;font-weight:500;color:var(--muted);letter-spacing:.04em;}
+
+  .page{max-width:520px;margin:0 auto;padding:48px 28px 64px;}
+  .label{font-weight:600;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);}
+  h1{font-family:var(--display);font-size:clamp(3rem,10vw,4.5rem);text-transform:uppercase;line-height:.9;margin:14px 0 18px;text-wrap:balance;}
+  .sub{color:var(--muted);font-size:1rem;margin-bottom:24px;text-wrap:pretty;}
+  .rating{font-size:.8rem;color:var(--muted);margin-bottom:32px;}
+  .rating strong{color:var(--text);}
+
+  .field{margin-bottom:14px;}
+  .field label{display:block;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;}
+  .field input{width:100%;font-family:var(--ui);font-size:1rem;padding:14px 16px;background:var(--surface);border:1px solid var(--line);color:var(--text);}
+  .field input:focus{outline:2px solid var(--accent);outline-offset:2px;}
+
+  .btn{display:flex;align-items:center;justify-content:center;width:100%;font-weight:600;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;padding:16px 28px;min-height:48px;background:var(--accent);color:var(--bg);border:none;cursor:pointer;margin-top:8px;}
+  .trust{font-size:.72rem;color:var(--muted);text-align:center;margin-top:12px;}
+  .next{font-size:.78rem;color:var(--muted);margin-top:24px;}
+
+  .quote{margin-top:36px;padding-top:24px;border-top:1px solid var(--line);}
+  .quote p{font-size:.92rem;color:var(--muted);margin-bottom:10px;text-wrap:pretty;}
+  .quote cite{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;font-style:normal;}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <a href="index.html" class="top-logo" aria-label="Forge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 145 36" fill="none" class="logo-mark" aria-hidden="true">
+  <rect x="0" y="0" width="4" height="36" fill="#E8FF00"/>
+  <text x="14" y="28" font-family="Impact, Bebas Neue, sans-serif" font-size="32" font-weight="700" fill="#F5F5F5" letter-spacing="0.12em">FORGE</text>
+</svg></a>
+  <span class="top-sep" aria-hidden="true">·</span>
+  <span class="top-city">[City]</span>
+</div>
+
+<main class="page">
+  <span class="label">Free first week</span>
+  <h1>Train free for 7 days. No contract. No credit card.</h1>
+  <p class="sub">CrossFit and HIIT in [City]. New to it? We'll put you in On-Ramp. Already trained? Straight to the floor.</p>
+  <p class="rating">Rated <strong>4.8 on Google</strong> · [120+] reviews</p>
+
+  <form action="#" method="post">
+    <div class="field">
+      <label for="name">Your name</label>
+      <input type="text" id="name" name="name" placeholder="Your first name" autocomplete="name" required>
+    </div>
+    <div class="field">
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" placeholder="you@email.com" autocomplete="email" required>
+    </div>
+    <div class="field">
+      <label for="phone">Phone</label>
+      <input type="tel" id="phone" name="phone" placeholder="So we can schedule your first class" autocomplete="tel" required>
+    </div>
+    <button type="submit" class="btn">Claim my free week</button>
+    <p class="trust">No credit card required · Cancel anytime</p>
+  </form>
+
+  <p class="next">What happens next: we'll call or text within 24 hours to schedule your first session.</p>
+
+  <blockquote class="quote">
+    <p>"On-Ramp was the best decision. Two weeks later I was deadlifting and wondering what I was worried about."</p>
+    <cite>Chris W. · [Suburb]</cite>
+  </blockquote>
+</main>
+
+</body>
+</html>

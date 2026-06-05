@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 168 40" fill="none" aria-hidden="true">
+  <path d="M0 28 H168" stroke="#0369A1" stroke-width="3"/>
+  <path d="M0 28 Q74 8 168 28" stroke="#0369A1" stroke-width="2" fill="none" opacity="0.35"/>
+  <text x="0" y="22" font-family="Verdana, Sora, sans-serif" font-size="22" font-weight="700" fill="#0369A1" letter-spacing="0.02em">Clearview</text>
+</svg>

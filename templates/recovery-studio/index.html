@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Still — Recovery Studio [City]</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#18181A;--surface:#222224;--text:#E8E4DE;--muted:#94908a;--line:#333;--accent:#A8957B;--sand:#C4B5A0;--maxw:1100px;--display:"Libre Baskerville",Georgia,serif;--ui:"Jost",system-ui,sans-serif;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:var(--ui);background:var(--bg);color:var(--text);line-height:1.55;font-size:16px;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+  body.menu-open{overflow:hidden;}
+  a{color:inherit;text-decoration:none;}
+  img{display:block;}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px;}
+  .label{font-weight:500;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--sand);}
+  .trust{font-size:.76rem;color:var(--muted);margin-top:12px;}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;font-weight:500;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;padding:15px 30px;min-height:48px;background:var(--accent);color:var(--bg);border:none;cursor:pointer;}
+  .btn:hover{background:var(--sand);}
+
+  .dh{font-family:var(--display);font-weight:400;line-height:1.2;text-wrap:balance;}
+
+  header{border-bottom:1px solid var(--line);}
+  
+  .logo{display:inline-flex;align-items:center;flex-shrink:0;line-height:0;text-decoration:none;overflow:visible;}
+  .logo-mark{height:30px;width:auto;display:block;overflow:visible;}
+  footer .logo-mark{height:26px;}
+
+  header .bar{min-height:60px;}
+  header .bar{display:flex;align-items:center;justify-content:space-between;padding:20px 28px;}
+  nav{display:flex;align-items:center;gap:28px;}
+  nav a{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);}
+  .burger{display:none;background:none;border:none;color:var(--text);font-size:1.3rem;cursor:pointer;min-width:44px;min-height:44px;}
+  .mob-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:150;opacity:0;pointer-events:none;transition:opacity .2s;}
+  .mob-overlay.open{opacity:1;pointer-events:auto;}
+  .mob-nav{position:fixed;top:0;right:0;width:min(280px,85vw);height:100dvh;background:var(--surface);z-index:200;padding:72px 28px;transform:translateX(100%);transition:transform .2s;display:flex;flex-direction:column;gap:16px;border-left:1px solid var(--line);}
+  .mob-nav.open{transform:translateX(0);}
+  .mob-nav a{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;padding:10px 0;border-bottom:1px solid var(--line);}
+  .mob-close{position:absolute;top:16px;right:16px;background:none;border:none;color:var(--text);font-size:1.3rem;cursor:pointer;min-width:44px;min-height:44px;}
+  @media(max-width:800px){nav{display:none;}.burger{display:flex;align-items:center;justify-content:center;}}
+
+  .hero{padding:clamp(80px,12vw,140px) 0;text-align:center;}
+  .hero .dh{font-size:clamp(2.4rem,7vw,4rem);max-width:18ch;margin:0 auto;}
+  .hero .sub{color:var(--muted);max-width:42ch;margin:24px auto 32px;font-size:1.02rem;text-wrap:pretty;}
+
+  section{padding:clamp(56px,8vw,96px) 0;}
+
+  .sessions{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:36px;}
+  .session{background:var(--surface);padding:32px 24px;}
+  .session .dur{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--sand);margin-bottom:12px;}
+  .session h3{font-family:var(--display);font-size:1.25rem;margin-bottom:10px;}
+  .session p{font-size:.86rem;color:var(--muted);text-wrap:pretty;}
+  .session .temp{font-family:var(--display);font-size:1.8rem;color:var(--accent);margin-top:16px;font-variant-numeric:tabular-nums;}
+  @media(max-width:760px){.sessions{grid-template-columns:1fr;}}
+
+  .contrast{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;margin-top:48px;padding-top:48px;border-top:1px solid var(--line);}
+  .contrast p{color:var(--muted);margin-top:14px;text-wrap:pretty;}
+  .contrast .ph img{width:100%;aspect-ratio:16/10;object-fit:cover;filter:brightness(.85) saturate(.8);}
+  @media(max-width:760px){.contrast{grid-template-columns:1fr;}}
+
+  .packages{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px;}
+  .pkg{border:1px solid var(--line);padding:28px 22px;text-align:center;background:var(--surface);}
+  .pkg.featured{border-color:var(--accent);}
+  .pkg .amt{font-family:var(--display);font-size:2rem;color:var(--accent);font-variant-numeric:tabular-nums;}
+  .pkg .d{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:8px;}
+  .pkg .inc{font-size:.8rem;color:var(--muted);margin-top:14px;text-align:left;}
+  @media(max-width:700px){.packages{grid-template-columns:1fr;}}
+
+  .quote{text-align:center;max-width:44ch;margin:48px auto 0;}
+  .quote p{font-family:var(--display);font-size:1.1rem;font-style:italic;text-wrap:pretty;}
+  .quote cite{font-size:.72rem;color:var(--muted);font-style:normal;margin-top:12px;display:block;}
+
+  .book{max-width:720px;margin:0 auto;border:1px solid var(--line);padding:40px;background:var(--surface);}
+  .field{margin-bottom:12px;}
+  .field label{display:block;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;}
+  .field input,.field select{width:100%;padding:13px 14px;background:var(--bg);border:1px solid var(--line);color:var(--text);font-family:var(--ui);}
+  .field input:focus,.field select:focus{outline:1px solid var(--accent);}
+  .form .btn{width:100%;margin-top:8px;}
+  .form .trust{text-align:center;}
+  .book-grid{display:grid;grid-template-columns:1fr 1fr;gap:36px;}
+  @media(max-width:700px){.book-grid{grid-template-columns:1fr;}}
+
+  footer{padding:48px 0 28px;border-top:1px solid var(--line);text-align:center;}
+  footer p,footer a{font-size:.82rem;color:var(--muted);}
+  footer a{display:inline-block;padding:4px 8px;}
+  .fbar{margin-top:20px;font-size:.72rem;color:var(--muted);}
+
+  body.js .reveal{opacity:0;transform:translateY(12px);transition:opacity .5s,transform .5s;}
+  body.js .reveal.in{opacity:1;transform:none;}
+  @media(prefers-reduced-motion:reduce){body.js .reveal{opacity:1;transform:none;}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <a href="#" class="logo" aria-label="Still"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 95 36" fill="none" class="logo-mark" aria-hidden="true">
+  <text x="0" y="28" font-family="Georgia, Libre Baskerville, serif" font-size="32" font-weight="400" fill="#E8E4DE" letter-spacing="0.08em">Still</text>
+  <line x1="0" y1="34" x2="95" y2="34" stroke="#A8957B" stroke-width="1"/>
+</svg></a>
+    <nav>
+      <a href="#sessions">Sessions</a>
+      <a href="#packages">Packages</a>
+      <a href="#book" class="btn">Book</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">☰</button>
+  </div>
+</header>
+
+<div class="mob-overlay" id="mob-overlay" hidden></div>
+<nav class="mob-nav" id="mob-nav" hidden>
+  <button class="mob-close" id="mob-close" aria-label="Close menu">✕</button>
+  <a href="#sessions">Sessions</a>
+  <a href="#packages">Packages</a>
+  <a href="#book" class="btn">Book</a>
+</nav>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="label">Recovery · [City]</span>
+    <h1 class="dh">Recover on purpose.</h1>
+    <p class="sub">Sauna, cold plunge, and guided stretch — in a quiet room with a 4-person cap. Not a gym. Not a spa. A place to reset between training sessions.</p>
+    <a href="#book" class="btn">Book your first session</a>
+    <p class="trust">First visit $[35] · Towels included · 4 people max per session</p>
+  </div>
+</section>
+
+<section id="sessions">
+  <div class="wrap">
+    <span class="label">What we offer</span>
+    <h2 class="dh reveal" style="margin-top:12px;font-size:clamp(1.5rem,4vw,2.2rem);">Three rooms. One hour.</h2>
+    <div class="sessions">
+      <div class="session reveal">
+        <div class="dur">15–20 min</div>
+        <h3>Infrared sauna</h3>
+        <p>Finnish cedar. Private room. Towels and filtered water provided. Most people read or do nothing — that's the point.</p>
+        <div class="temp">180°F</div>
+      </div>
+      <div class="session reveal">
+        <div class="dur">3–5 min</div>
+        <h3>Cold plunge</h3>
+        <p>Filtered water held at 46°F. Staff on hand for your first visit. You don't have to be tough — you have to be consistent.</p>
+        <div class="temp">46°F</div>
+      </div>
+      <div class="session reveal">
+        <div class="dur">20–30 min</div>
+        <h3>Guided stretch</h3>
+        <p>A therapist walks you through mobility work based on what you trained this week. Not yoga — targeted, quiet, one-on-one.</p>
+        <div class="temp">1:1</div>
+      </div>
+    </div>
+
+    <div class="contrast reveal">
+      <div>
+        <span class="label">Contrast therapy</span>
+        <h2 class="dh" style="margin-top:12px;font-size:clamp(1.3rem,3vw,1.8rem);">Hot, then cold, then still</h2>
+        <p>The most popular booking is our contrast session: sauna, cold plunge, 10 minutes in the lounge, repeat once. Takes about 75 minutes. Athletes and desk workers both swear by it — for different reasons.</p>
+      </div>
+      <div class="ph">
+        <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=900&q=80" alt="Still recovery studio interior">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="packages" style="background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
+  <div class="wrap">
+    <span class="label">Pricing</span>
+    <h2 class="dh reveal" style="margin-top:12px;font-size:clamp(1.5rem,4vw,2.2rem);">Sessions and packages</h2>
+    <div class="packages reveal">
+      <div class="pkg"><div class="amt">$[35]</div><div class="d">First visit</div><div class="inc">Any single session · Intro rate</div></div>
+      <div class="pkg featured"><div class="amt">$[55]</div><div class="d">Contrast session</div><div class="inc">Sauna + plunge + lounge · 75 min</div></div>
+      <div class="pkg"><div class="amt">$[280]</div><div class="d">6-pack</div><div class="inc">Any session type · 3-month expiry</div></div>
+    </div>
+    <blockquote class="quote reveal">
+      <p>"I come here every Sunday after a hard week of lifting. It's the only place in [City] where nobody's selling me something."</p>
+      <cite>Amanda S. · [Suburb]</cite>
+    </blockquote>
+  </div>
+</section>
+
+<section id="book">
+  <div class="wrap">
+    <div class="book reveal">
+      <div class="book-grid">
+        <div>
+          <span class="label">Reserve</span>
+          <h2 class="dh" style="margin-top:12px;font-size:clamp(1.3rem,3vw,1.8rem);">Book your first session</h2>
+          <p style="color:var(--muted);font-size:.9rem;text-wrap:pretty;">Sessions are by appointment. Max 4 people in the building at a time. Arrive 5 minutes early — robes and towels are in your locker.</p>
+          <p class="trust" style="margin-top:16px;">What happens next: confirmation email with your session time and what to bring.</p>
+        </div>
+        <form class="form" action="#" method="post">
+          <div class="field"><label for="name">Your name</label><input type="text" id="name" name="name" placeholder="Your first name" autocomplete="name" required></div>
+          <div class="field"><label for="email">Email</label><input type="email" id="email" name="email" placeholder="you@email.com" autocomplete="email" required></div>
+          <div class="field"><label for="phone">Phone</label><input type="tel" id="phone" name="phone" placeholder="For booking confirmation" autocomplete="tel" required></div>
+          <div class="field">
+            <label for="session">Session type</label>
+            <select id="session" name="session" required>
+              <option value="">Select a session</option>
+              <option value="first">First visit — $[35]</option>
+              <option value="contrast">Contrast session — $[55]</option>
+              <option value="sauna">Sauna only</option>
+              <option value="stretch">Guided stretch</option>
+            </select>
+          </div>
+          <button type="submit" class="btn">Book my session</button>
+          <p class="trust">Cancel up to 12 hours before · No membership required</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="logo" style="margin-bottom:10px;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 95 36" fill="none" class="logo-mark" aria-hidden="true">
+  <text x="0" y="28" font-family="Georgia, Libre Baskerville, serif" font-size="32" font-weight="400" fill="#E8E4DE" letter-spacing="0.08em">Still</text>
+  <line x1="0" y1="34" x2="95" y2="34" stroke="#A8957B" stroke-width="1"/>
+</svg></div>
+    <p>[Street address] · [City]</p>
+    <a href="tel:[phone]">[phone]</a>
+    <a href="mailto:[email]">[email]</a>
+    <p style="margin-top:12px;">Open by appointment · Tue–Sun</p>
+    <div class="fbar">© [Studio Name]</div>
+  </div>
+</footer>
+
+<script>
+  document.body.classList.add('js');
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.15});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+  var burger=document.getElementById('burger'),mobNav=document.getElementById('mob-nav'),mobOverlay=document.getElementById('mob-overlay'),mobClose=document.getElementById('mob-close');
+  function openMenu(){mobNav.hidden=false;mobOverlay.hidden=false;requestAnimationFrame(function(){mobNav.classList.add('open');mobOverlay.classList.add('open');});document.body.classList.add('menu-open');burger.setAttribute('aria-expanded','true');}
+  function closeMenu(){mobNav.classList.remove('open');mobOverlay.classList.remove('open');document.body.classList.remove('menu-open');burger.setAttribute('aria-expanded','false');setTimeout(function(){mobNav.hidden=true;mobOverlay.hidden=true;},200);}
+  burger.addEventListener('click',openMenu);mobClose.addEventListener('click',closeMenu);mobOverlay.addEventListener('click',closeMenu);
+  mobNav.querySelectorAll('a').forEach(function(a){a.addEventListener('click',closeMenu);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeMenu();});
+</script>
+</body>
+</html>
